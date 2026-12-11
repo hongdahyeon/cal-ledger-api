@@ -14,6 +14,8 @@ import org.springframework.orm.jpa.vendor.HibernateJpaVendorAdapter;
 import org.springframework.transaction.PlatformTransactionManager;
 
 import javax.sql.DataSource;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * packageName    : com.dahyun.cal_ledger_api.config.database
@@ -46,6 +48,18 @@ public class LedgerDBConfiguration {
     @Value("${spring.datasource.ledger.password}")
     private String password;
 
+    @Value("${spring.jpa.hibernate.ddl-auto}")
+    private String ddlAuto;
+
+    @Value("${spring.jpa.show-sql}")
+    private String showSql;
+
+    @Value("${spring.jpa.properties.hibernate.dialect}")
+    private String hibernateDialect;
+
+    @Value("${spring.jpa.properties.hibernate.format_sql}")
+    private String hibernateFormatSql;
+
     @Primary
     @Bean(name = "ledgerTransactionManager")
     public PlatformTransactionManager ledgerTransactionManager(@Qualifier("ledgerEntityManager") EntityManagerFactory entityManagerFactory) {
@@ -56,9 +70,16 @@ public class LedgerDBConfiguration {
     public LocalContainerEntityManagerFactoryBean ledgerEntityManager(@Qualifier("ledgerDataSource") DataSource dataSource) {
         LocalContainerEntityManagerFactoryBean factory = new LocalContainerEntityManagerFactoryBean();
         factory.setDataSource(dataSource);
-        factory.setPackagesToScan("com.dahyun.cal_ledger_api.repository.ledger");
+        factory.setPackagesToScan("com.dahyun.cal_ledger_api.entity");
         factory.setPersistenceUnitName("ledger");
         factory.setJpaVendorAdapter(new HibernateJpaVendorAdapter());
+
+        Map<String, Object> properties = new HashMap<>();
+        properties.put("hibernate.hbm2ddl.auto", ddlAuto);
+        properties.put("hibernate.dialect", hibernateDialect);
+        properties.put("hibernate.format_sql", hibernateFormatSql);
+        properties.put("hibernate.show_sql", showSql);
+        factory.setJpaPropertyMap(properties);
         return factory;
     }
 

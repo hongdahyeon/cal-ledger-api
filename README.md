@@ -52,3 +52,19 @@ YYMMDD-{진행할_기능_영문_카멜케이스}
 
 ### 접속 안내
 * 위 설정을 완료하면 로컬 환경에서 **`http://cal-ledger:8081/api`** 경로로 접속할 수 있습니다.
+
+----
+
+## 4. 프로젝트 구조
+```
+com.dahyun.cal_ledger_api
+├── config/                          # Configuration classes (SwaggerConfig, QuerydslConfig, DB config, etc.)
+├── controller/                      # REST API endpoints
+├── dto/                             # Request / Response DTOs
+├── entity/                          # JPA entities
+│   └── common/                      # Common auditing interface and @MappedSuperclass base entity
+├── repository/                      # Spring Data JPA & QueryDSL custom interfaces
+│   └── impl/                        # QueryDSL custom repository implementations
+└── service/                         # Business logic interfaces
+    └── impl/                        # Business logic implementations
+```
