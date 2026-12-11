@@ -16,3 +16,12 @@ server:
   port: 8081
   servlet:
     context-path: /api
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs # OpenAPI JSON 명세 경로
+    enabled: true
+  swagger-ui:
+    path: /swagger-ui.html  # 접속 경로 (실제 접속: http://cal-leder:8081/swagger-ui.html)
+    doc-expansion: none     # 초기 진잆 시점 API 목록 접어두기
+    display-request-duration: true # API 테스트 시 응답 소요 시간(ms) 표시
