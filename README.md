@@ -8,18 +8,14 @@
 
 ### Backend (`cal-ledger-api`)
 * **Language:** Java 21 (LTS)
-* **Framework:** Spring Boot 4.x (WebMVC, Data JPA)
-* **Database:** H2 Database (개발 단계 인메모리/파일 모드 사용, 추후 PostgreSQL / Oracle 전환 대비)
+* **Framework:** Spring Boot 4.2.0 (WebMVC, Data JPA)
+* **Database:** H2 Database
 * **Build Tool:** Gradle
 * **Libraries:** Lombok, JUnit 5
 
 ### Frontend (`cal-ledger-web`)
 * **Runtime:** Node.js (v20.x / v22.x LTS)
 * **Framework:** React / Next.js (TypeScript)
-
-### Infrastructure & Tools
-* **Version Control:** Git / GitHub
-* **IDE:** IntelliJ IDEA, VS Code
 
 ---
 

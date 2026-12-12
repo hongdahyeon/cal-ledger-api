@@ -29,7 +29,10 @@ import java.util.Map;
  * 2026-12-11        note-hdh       최초 생성
  */
 @EnableJpaRepositories(
-        basePackages = "com.dahyun.calledger.repository.ledger",
+        basePackages = {
+                "com.dahyun.calledger.repository",
+                "com.dahyun.calledger.repositoryImpl"
+        },
         entityManagerFactoryRef = "ledgerEntityManager",
         transactionManagerRef = "ledgerTransactionManager"
 )
