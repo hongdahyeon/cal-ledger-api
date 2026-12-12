@@ -57,7 +57,7 @@ YYMMDD-{진행할_기능_영문_카멜케이스}
 
 ## 4. 프로젝트 구조
 ```
-com.dahyun.cal_ledger_api
+com.dahyun.calledger
 ├── config/                          # Configuration classes (SwaggerConfig, QuerydslConfig, DB config, etc.)
 ├── controller/                      # REST API endpoints
 ├── dto/                             # Request / Response DTOs
