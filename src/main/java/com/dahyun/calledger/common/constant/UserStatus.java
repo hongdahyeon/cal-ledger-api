@@ -19,7 +19,7 @@ import lombok.RequiredArgsConstructor;
 public enum UserStatus {
     USE("USE", "사용"),
     LOCK("LOCK", "잠금"),
-    WITHDRAW("LEAVE", "탈퇴");
+    LEAVE("LEAVE", "탈퇴");
 
     private final String code;
     private final String name;

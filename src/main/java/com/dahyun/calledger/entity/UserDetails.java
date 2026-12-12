@@ -1,5 +1,6 @@
 package com.dahyun.calledger.entity;
 
+import com.dahyun.calledger.common.constant.Gender;
 import com.dahyun.calledger.common.constant.UserRole;
 import com.dahyun.calledger.entity.common.BaseAuditEntity;
 import jakarta.persistence.*;
@@ -34,8 +35,9 @@ public class UserDetails extends BaseAuditEntity {
     @JoinColumn(name = "master_user_id", nullable = false, unique = true)
     private MasterUser user;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "gender", length = 10)
-    private String gender;
+    private Gender gender;
 
     @Column(name = "profile_id")
     private Long profileId;

@@ -30,6 +30,11 @@ springdoc:
     path: /v3/api-docs # OpenAPI JSON 명세 경로
     enabled: true
   swagger-ui:
-    path: /swagger-ui.html  # 접속 경로 (실제 접속: http://cal-leder:8081/swagger-ui.html)
+    path: /swagger-ui.html  # 접속 경로 (실제 접속: http://cal-ledger:8081/api/swagger-ui/index.html)
     doc-expansion: none     # 초기 진잆 시점 API 목록 접어두기
     display-request-duration: true # API 테스트 시 응답 소요 시간(ms) 표시
+
+jwt:
+  secret: ${JWT_SECRET}
+  access-token-expire-seconds: 1800     # 30분 (30 * 60)
+  refresh-token-expire-seconds: 864000  # 10일 (10 * 24 * 60 * 60)
