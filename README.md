@@ -47,7 +47,7 @@ YYMMDD-{진행할_기능_영문_카멜케이스}
 * **macOS / Linux:** `/etc/hosts` (`sudo vi /etc/hosts` 등으로 편집)
 
 ### 접속 안내
-* 위 설정을 완료하면 로컬 환경에서 **`http://cal-ledger:8081/api`** 경로로 접속할 수 있습니다.
+* 위 설정을 완료하면 로컬 환경에서 **`http://cal-ledger:8082/api`** 경로로 접속할 수 있습니다.
 
 ----
 

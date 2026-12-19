@@ -21,7 +21,7 @@ spring:
         dialect: org.hibernate.dialect.H2Dialect
 
 server:
-  port: 8081
+  port: 8082
   servlet:
     context-path: /api
 
@@ -35,6 +35,10 @@ springdoc:
     display-request-duration: true # API 테스트 시 응답 소요 시간(ms) 표시
 
 jwt:
-  secret: ${JWT_SECRET}
+  secret: ${JWT_SECRET:9f8c4e2a7b1d6f0c3a5e8b2d4f6a9c1e7b3d5f8a2c4e6b0d9f1a3c5e7b8d2f4a6c8e0b1d3f5a7c9e}
   access-token-expire-seconds: 1800     # 30분 (30 * 60)
   refresh-token-expire-seconds: 864000  # 10일 (10 * 24 * 60 * 60)
+
+jasypt:
+  encryptor:
+    password: ${ENCRYPT_KEY:dahyunhonghonghonghong}
