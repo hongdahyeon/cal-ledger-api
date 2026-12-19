@@ -1,4 +1,4 @@
-package com.dahyun.cal_ledger_api;
+package com.dahyun.calledger;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
